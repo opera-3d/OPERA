@@ -9,3 +9,4 @@ out/
 *.glb
 *.ply
 .DS_Store
+ckpt/
