@@ -12,4 +12,6 @@ Scope: pretrained checkpoints and inference code.
   colour and normal views.
 - Download, verification and load-check scripts; documentation of requirements, third-party models and what was tested.
 
+- Licensing: MIT for OPERA source code and documentation; CC BY-NC 4.0 for the seven released OPERA checkpoint/PCA assets.
+
 Further updates will follow.

@@ -51,9 +51,11 @@ hashes can be matched. **Guided GPU inference with the re-saved files has not be
 
 ## Licence and use
 
-The licence of these files is the licence of this repository's own code; see the README. Each module was trained against
-the outputs of a third-party perception model (VGGT-object, DINOv3 or Depth Anything V2) on Objaverse objects, and it is
-only useful together with that model and the corresponding generator. Their licences apply to that use.
+The seven OPERA checkpoint and PCA assets listed above are released under
+[CC BY-NC 4.0](../LICENSE-CHECKPOINTS.md), separately from the MIT-licensed source code.
+Each module was trained against outputs of a third-party perception model on Objaverse objects.
+The generator, perception model and dataset licences remain applicable to those components; this grant does not
+override their terms or grant additional rights in third-party material.
 
 ## Not included in this release
 

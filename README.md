@@ -199,9 +199,13 @@ The paper is under review. Until it is published, please cite it as:
 
 ## Licence
 
-A licence for the OPERA code and checkpoints in this repository has not been chosen yet. Until a `LICENSE` file is added, no
-licence is granted beyond what GitHub's terms of service allow. Third-party components keep their own licences
-([`THIRD_PARTY.md`](THIRD_PARTY.md)).
+OPERA source code and its documentation are released under the [MIT licence](LICENSE).
+The seven OPERA checkpoint and PCA assets in `v1.0.0` are released under
+[CC BY-NC 4.0](LICENSE-CHECKPOINTS.md), for non-commercial use with attribution.
+
+These grants cover only OPERA-owned material. Figures, datasets, third-party code and external model weights retain their
+own terms ([`THIRD_PARTY.md`](THIRD_PARTY.md)). The code licence does not grant permission to use the complete pipeline
+commercially or override any third-party restrictions.
 
 ## Acknowledgements
 
