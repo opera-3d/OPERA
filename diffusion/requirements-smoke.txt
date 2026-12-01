@@ -1,0 +1,4 @@
+# Python 3.10 or 3.11; no model weights, CUDA, or pytest required.
+torch==2.1.0
+numpy==1.26.4
+Pillow==10.4.0

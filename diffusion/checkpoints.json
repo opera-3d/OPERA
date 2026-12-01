@@ -1,0 +1,87 @@
+{
+ "schema": "opera-diffusion-checkpoint-manifest/1",
+ "repo": "opera-3d/OPERA",
+ "release_tag": "v1.0.0",
+ "format": "torch dict with agg_net and head state dicts (and a meta record)",
+ "checkpoints": [
+  {
+   "id": "era3d_gpam_depth",
+   "file": "era3d_gpam_depth.pt",
+   "modality": "depth",
+   "target": "Depth Anything V2 ViT-L, refinenet3 features",
+   "used_by": "diffusion/run_inference.py --config depth_only, depth_t5_gso, depth_dinov3_omni",
+   "sha256": "fb9f39dc7206ac5c7a28d199b0e630de3a9e559ec4814ff283e49daa28c1d50d",
+   "bytes": 3796826,
+   "parameters": 947587,
+   "meta": {
+    "backbone": "Era3D (512 px, six views)",
+    "modality": "depth",
+    "research_file": "best.pt of the training run (the validation-selected checkpoint)",
+    "research_file_sha256": "75ac87da5d1b6c1d1d0c0153da596a22dadfd0a134cf6a4f3518f287bbf68123",
+    "research_file_bytes": 11387594,
+    "note": "optimiser state and filesystem paths of the research checkpoint are not included; agg_net and head are bit-identical",
+    "step": 4000,
+    "best_val": 0.28818261325359346
+   },
+   "url": "https://github.com/opera-3d/OPERA/releases/download/v1.0.0/era3d_gpam_depth.pt"
+  },
+  {
+   "id": "era3d_gpam_caption_t5",
+   "file": "era3d_gpam_caption_t5.pt",
+   "modality": "caption_t5",
+   "target": "Caption-T5 (T5-base embedding of a caption)",
+   "used_by": "diffusion/run_inference.py --config caption_t5_only, depth_t5_gso",
+   "sha256": "219902790fc6a69d0691768450b1b46e518860d9bffb4a0f4d4790617bcaa32d",
+   "bytes": 4322728,
+   "parameters": 1079171,
+   "meta": {
+    "backbone": "Era3D (512 px, six views)",
+    "modality": "caption_t5",
+    "research_file": "best.pt of the training run (the validation-selected checkpoint)",
+    "research_file_sha256": "5b00a4ffd5032368131a03627bc987e8680fc71e4458ae11f998ba79d17b2f5c",
+    "research_file_bytes": 12964730,
+    "note": "optimiser state and filesystem paths of the research checkpoint are not included; agg_net and head are bit-identical",
+    "step": 3500,
+    "best_val": 0.029205739498138428
+   },
+   "url": "https://github.com/opera-3d/OPERA/releases/download/v1.0.0/era3d_gpam_caption_t5.pt"
+  },
+  {
+   "id": "era3d_gpam_spatial_dino",
+   "file": "era3d_gpam_dinov3.pt",
+   "modality": "spatial_dino",
+   "target": "DINOv3 ViT-L/16 patch tokens",
+   "used_by": "diffusion/run_inference.py --config spatial_dino_only, depth_dinov3_omni",
+   "sha256": "d4e3ca5419ff52d16f9f61d943b5f8a4ff7cf9846ad2edfb3db2874387551b17",
+   "bytes": 4586734,
+   "parameters": 1144963,
+   "meta": {
+    "backbone": "Era3D (512 px, six views)",
+    "modality": "spatial_dino",
+    "research_file": "best_frozen.pt of the training run (the validation-selected checkpoint)",
+    "research_file_sha256": "241eca2e735390364d6def4a8c1fd659ffac1cd72f3c09488f3446bceefcfde1",
+    "research_file_bytes": 13759382,
+    "note": "optimiser state and filesystem paths of the research checkpoint are not included; agg_net and head are bit-identical",
+    "update": 10000,
+    "val_total": 0.3445967118938764,
+    "val_l2": 0.320741858681043,
+    "val_cka": 0.023854852318763733,
+    "val_cos": 0.6798802224795023,
+    "training_args": {
+     "steps": 10000,
+     "lr": 0.0001,
+     "weight_decay": 0.01,
+     "accum_steps": 4,
+     "grad_clip": 1.0,
+     "val_every": 250,
+     "val_size": 50,
+     "patience": 20,
+     "max_skip_frac": 0.05,
+     "min_objects": 800,
+     "seed": 42
+    }
+   },
+   "url": "https://github.com/opera-3d/OPERA/releases/download/v1.0.0/era3d_gpam_dinov3.pt"
+  }
+ ]
+}

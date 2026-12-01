@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+my_env.sh
+assets.json
+outputs/
+out/
+*.glb
+*.ply
+.DS_Store

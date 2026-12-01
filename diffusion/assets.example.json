@@ -1,0 +1,13 @@
+{
+  "_comment": "Copy to assets.json and fill in local paths. No weights are bundled with this package.",
+  "era3d_checkpoint": "/path/to/era3d_512_6view",
+  "era3d_repo": "/path/to/Era3D",
+  "era3d_prompt_embeds": "/path/to/Era3D/mvdiffusion/data/fixed_prompt_embeds_6view",
+  "gpam_depth_checkpoint": "/path/to/gpam_depth.pt",
+  "gpam_caption_t5_checkpoint": "/path/to/gpam_caption_t5.pt",
+  "gpam_spatial_dino_checkpoint": "/path/to/gpam_spatial_dino.pt",
+  "depth_anything_v2_repo": "/path/to/Depth-Anything-V2",
+  "depth_anything_v2_checkpoint": "/path/to/depth_anything_v2_vitl.pth",
+  "dinov3_repo": "/path/to/dinov3",
+  "dinov3_weights": "/path/to/dinov3_vitl16_pretrain_lvd1689m.pth"
+}

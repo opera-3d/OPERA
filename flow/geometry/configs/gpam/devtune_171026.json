@@ -1,0 +1,13 @@
+{
+ "frozen": "2026-10-17, before any output of the bounded DEV tuning campaign (owner amendment 17 Oct; docs/FLOW_GPAM_RUN_LOG.md)",
+ "rule": "Inference settings crossed with the three 270006 final readouts (lambda 0 / 0.6 / 2.4). Option 1: fixed eta. Option 1.2: eta_t = min(0.005, rho rms(h v_stock)). Same window [0.3, 1.0], trust kappa 0.1, 12-step sampler, camera (P_fit of B0), teacher, PCA. e005 equals frozen_gpam1.json e005 (reused cells).",
+ "order": ["e0025", "e005", "e010", "fr005", "fr010", "fr020"],
+ "settings": {
+  "e0025": {"step": 0.0025, "t_window": [0.3, 1.0]},
+  "e005":  {"step": 0.005,  "t_window": [0.3, 1.0]},
+  "e010":  {"step": 0.01,   "t_window": [0.3, 1.0]},
+  "fr005": {"step": 0.005,  "t_window": [0.3, 1.0], "flow_rho": 0.05},
+  "fr010": {"step": 0.005,  "t_window": [0.3, 1.0], "flow_rho": 0.1},
+  "fr020": {"step": 0.005,  "t_window": [0.3, 1.0], "flow_rho": 0.2}
+ }
+}

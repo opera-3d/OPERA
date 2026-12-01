@@ -1,0 +1,15 @@
+# Python 3.10 or 3.11. CPU smoke-test dependencies:
+-r requirements-smoke.txt
+
+# Pinned base inference environment. Model repositories/assets are separate.
+torchvision==0.16.0
+diffusers==0.27.2
+huggingface-hub==0.25.2
+transformers==4.44.2
+accelerate==0.30.1
+safetensors==0.4.5
+einops==0.7.0
+sentencepiece==0.2.0
+
+# diffusers 0.27.2 requires cached_download, removed in huggingface-hub 0.26.
+# Full model integration is not verified by dependency installation alone.

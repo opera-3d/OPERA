@@ -1,0 +1,157 @@
+{
+ "schema": "opera-flow-checkpoint-manifest/1",
+ "release_tag": "v1.0.0",
+ "repo": "opera-3d/OPERA",
+ "recipe": {
+  "structure": {
+   "lambda": 0.6,
+   "option": 1,
+   "eta_structure": 0.0025,
+   "setting": "e0025",
+   "guidance_config": "configs/gpam/devtune_171026.json",
+   "teacher": "vggt_obj",
+   "base_seed": 0
+  },
+  "material": {
+   "guide_weights": "1:1 (each gradient divided by its own rms)",
+   "eta_material": 0.0025,
+   "t_window": [
+    0.3,
+    1.0
+   ],
+   "kappa": 0.1,
+   "cam_source": "vggt",
+   "cam_gate": 0.8,
+   "oom_fallback": true,
+   "inference_views": "conditioning image only"
+  }
+ },
+ "compatibility": {
+  "trellis2_snapshot": "microsoft/TRELLIS.2-4B@af44b45f2e35a493886929c6d786e563ec68364d",
+  "trellis2_pipeline_json_sha256": "222c359ab1ed9bc6735a640a34f95d47f8681b9bc4aaa101bfb80274676253c6",
+  "trellis2_code": "microsoft/TRELLIS.2@75fbf0183001ed9876c8dbb35de6b68552ee08bd (submodule third_party/TRELLIS.2)"
+ },
+ "checkpoints": [
+  {
+   "id": "structure_head",
+   "file": "structure_head_lambda0.6_270006t2_final.pt",
+   "stage": "structure",
+   "role": "Flow-GPAM structure readout (HiddenReadout, DiT layers 16/22/28, out_ch 256, teacher vggt_obj), trained with the GT-occupancy auxiliary BCE (lambda 0.6, aux mult 0.25; training only), final step 20000",
+   "sha256": "dac6e91f3eafdacdacc556270d4d5223393db43c7f822fe833746f56ec3f1872",
+   "bytes": 4097653,
+   "consumed_by": {
+    "env": "READOUT_CKPT",
+    "cli": "opera_flow.gpam.generate_gpam --readout-ckpt"
+   },
+   "config": {
+    "training_job": "Slurm 270006 task 2 (exp_20261016_1153_gpam_vggtobj_auxlayout_train)",
+    "training_commit": "a1690c4",
+    "arch": "HiddenReadout",
+    "layers": [
+     16,
+     22,
+     28
+    ],
+    "out_ch": 256,
+    "teacher": "vggt_obj",
+    "teacher_pca_sha256": "1b74e6bae68c3a462c7801dd9a8c1e05a7e1b465fb8cfa7f570a50b827997cd9",
+    "step": 20000
+   },
+   "url": "https://github.com/opera-3d/OPERA/releases/download/v1.0.0/structure_head_lambda0.6_270006t2_final.pt",
+   "research_sha256": "c64f4b1b1d6e5b25e7cc1ce35b2b2bca7e8e478b7b6b341facc938c3282807da",
+   "research_bytes": 4093623
+  },
+  {
+   "id": "vggt_obj_pca",
+   "file": "vggt_obj_pca_269153.npz",
+   "stage": "structure",
+   "role": "PCA 8192 -> 256 of the VGGT-object teacher features (keys mean, W, eigvals; fitted on 200 training objects)",
+   "sha256": "1b74e6bae68c3a462c7801dd9a8c1e05a7e1b465fb8cfa7f570a50b827997cd9",
+   "bytes": 8424166,
+   "consumed_by": {
+    "env": "VGGT_PCA",
+    "cli": "opera_flow.gpam.generate_gpam --vggt-pca"
+   },
+   "config": {
+    "fit_job": "Slurm 269153 task 1 (exp_20261015_1216_gpam_vggtobj_pca)",
+    "shapes": {
+     "mean": [
+      8192
+     ],
+     "W": [
+      8192,
+      256
+     ],
+     "eigvals": [
+      256
+     ]
+    }
+   },
+   "url": "https://github.com/opera-3d/OPERA/releases/download/v1.0.0/vggt_obj_pca_269153.npz"
+  },
+  {
+   "id": "dinov3_feature_head",
+   "file": "dinov3_feature_head_298052_final.pt",
+   "stage": "material",
+   "role": "Old internal-DiT DINOv3 feature readout (FeatureReadout over texture-DiT blocks 12/20/27, out_ch 1024); energy = masked std-MSE to the DINOv3 features of the conditioning image",
+   "sha256": "00efc32b1c6706ed60876ad3c3328b154f4ad5664897aa2fe65b999014502466",
+   "bytes": 3810760,
+   "consumed_by": {
+    "env": "FEATURE_HEAD (+ FEATURE_HEAD_SHA256)",
+    "cli": "texture_guidance/pfs/run.py --feature_head"
+   },
+   "config": {
+    "training_job": "Slurm 298052 (exp_20261028_2043_dinov3feat_train5000)",
+    "version": 1,
+    "layers": [
+     12,
+     20,
+     27
+    ],
+    "out_ch": 1024,
+    "teacher": "dinov3",
+    "target": "dinov3_vitl16_lvd1689m_patch1024_crop512_masked_std_mse",
+    "target_recipe_sha256": "8e0d72e268f65ffc00b84c4e14401bac098d79ab39d60a9040423753769d7dde",
+    "teacher_id": [
+     "8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035 (dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth)",
+     "6876159a11b4df116f30f667f8c9888617df0751 (facebookresearch/dinov3 commit)"
+    ],
+    "step": 5000,
+    "init_sha256": "2caf53fc3b60018358bb3c6c8428e2426694f091db039a0a37057c1f919d3696"
+   },
+   "url": "https://github.com/opera-3d/OPERA/releases/download/v1.0.0/dinov3_feature_head_298052_final.pt",
+   "research_sha256": "6b76fa768d300bfac9af380a2730c39603a2d1d4c6c8bd496d81ffce84edc778",
+   "research_bytes": 3819120
+  },
+  {
+   "id": "rgb4v_head",
+   "file": "rgb4v_head_301433_final.pt",
+   "stage": "material",
+   "role": "RGB-4V decoded-material head (SharedTrunk + RGBHead, d_shared 64), trained on 4 fixed GT views [0,2,4,6]; at inference only the conditioning view is used (no GT, no novel view)",
+   "sha256": "6491f37268821897aefadda2388647903a8c3cf19cc58eaba7a3aab56d3dc920",
+   "bytes": 1073920,
+   "consumed_by": {
+    "env": "MATERIAL_HEAD (+ MATERIAL_HEAD_SHA256)",
+    "cli": "texture_guidance/pfs/run.py --material_head"
+   },
+   "config": {
+    "training_job": "Slurm 301433 (exp_20261101_0800_drgb4v_train_rgb4v_h100_a3), H100",
+    "version": 5,
+    "rgb_views": [
+     0,
+     2,
+     4,
+     6
+    ],
+    "target": "input_rgb_cell_l1",
+    "step": 5000,
+    "init_sha256": "d56b705b503f3645ac28ea4d88d01c4fc29c2eca4adb5ad89e26d0c0bc76ba28",
+    "inference_note": "trunk + RGB head only; the auxiliary branch (aux_state_dict) is stored but never loaded at inference"
+   },
+   "url": "https://github.com/opera-3d/OPERA/releases/download/v1.0.0/rgb4v_head_301433_final.pt",
+   "research_sha256": "515e344059c39e9c1ffba54ed106ed4e1acdc7950af38f6daf850da8ae9a59ec",
+   "research_bytes": 1081910
+  }
+ ],
+ "note": "sha256 / bytes describe the published files. Three .pt files were re-saved with private filesystem paths in their metadata replaced by placeholders; every tensor is bit-identical to the research file (research_sha256). See docs/CHECKPOINTS.md."
+}
