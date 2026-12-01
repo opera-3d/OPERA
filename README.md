@@ -159,7 +159,7 @@ rotated in the [interactive gallery](https://opera-3d.github.io/#explore).*
 | | Status |
 |---|---|
 | Pretrained alignment checkpoints, both backbones | **Included** (release assets, sha256-verified) |
-| Inference code, TRELLIS.2 | **Included.** The method code is byte-identical to the code of our reported runs except for the edits in [`docs/MODIFICATIONS.md`](docs/MODIFICATIONS.md) |
+| Inference code, TRELLIS.2 | **Included.** The method code is byte-identical to our research tags except for the edits in [`docs/MODIFICATIONS.md`](docs/MODIFICATIONS.md). The tags are the commits of the reported runs plus an input adapter for user image sets |
 | Inference code, Era3D | **Included** as a reference implementation extracted from the research code |
 | Training code and training data | Not included |
 | Evaluation code and benchmark object lists | Not included |

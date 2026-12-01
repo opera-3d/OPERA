@@ -6,8 +6,8 @@ the list. The research repositories are private and unchanged.
 
 | Folder | Source | Files | Byte-identical |
 |---|---|---|---|
-| `flow/geometry/` | Research tag `combined-ds-v1-geometry` (reported geometry runs: commit `a70b1ae`) | 54 | 52 |
-| `flow/material/` | Research tag `combined-ds-v1` (reported material and export runs: commit `f2a6781`) | 78 | 75 |
+| `flow/geometry/` | Research tag `combined-ds-v1-geometry` = commit `a70b1ae` of the reported geometry runs plus an input adapter for user image sets (`custom` dataset) | 54 | 52 |
+| `flow/material/` | Research tag `combined-ds-v1` = commit `f2a6781` of the reported material and export runs plus the entrypoint folder | 78 | 75 |
 | `diffusion/` | Extraction of 25 September 2026 from the diffusion research code at commit `fbb14ec` | 13 | 11 |
 
 ## Edited files

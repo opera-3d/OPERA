@@ -166,7 +166,7 @@ roughly 95 to 115 million faces hit out-of-memory errors in mesh processing.
 
 | Item | Status |
 |---|---|
-| The method code in `flow/geometry` and `flow/material` | Run on GPU from our two research checkouts at the tags above, for example on Toys4K (1,250 objects, H100) |
+| The method code in `flow/geometry` and `flow/material` | Run on GPU from our two research checkouts, for example on Toys4K (1,250 objects, H100) at the base commits of the two tags. The tags add only an input adapter for user image sets |
 | Code integrity | 127 of 132 files are byte-identical to the research tags; the 5 edited files are listed in `MODIFICATIONS.md`; `python tools/verify_source.py` passes |
 | Checkpoint download and verification (`flow/fetch_checkpoints.sh`) | Run against the public release assets |
 | Checkpoint loading (`flow/tools/load_check.py`) | Run on CPU (macOS, PyTorch 2.6.0): all four files load through the inference loaders |
